@@ -29,7 +29,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class Homescreen : ComponentActivity() {
+class MainActivity : ComponentActivity() {
 
     private var terminalInput: EditText? = null
     private var terminalPrompt: TextView? = null
@@ -428,6 +428,7 @@ class Homescreen : ComponentActivity() {
                 )
             }
 
+            centrePanel.addView(mascot)
 
             val rightPanel = FrameLayout(this).apply {
                 setBackgroundColor(Color.BLACK)
@@ -440,7 +441,6 @@ class Homescreen : ComponentActivity() {
             }
 
             screenLayout.addView(centrePanel)
-            rightPanel.addView(mascot)
             screenLayout.addView(rightPanel)
         }
 
