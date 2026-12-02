@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
     private var returnedHome = false
     private var commandFailed = false
 
-    private val mascotSize = 15f
+    private val mascotSize = 16f
     private val landscapeCameraPadding = 48
 
     private val commands = listOf(
@@ -405,6 +405,23 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
+            val rightPanel = FrameLayout(this).apply {
+                setBackgroundColor(Color.BLACK)
+
+                layoutParams = LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    0.30f
+                )
+            }
+
+            screenLayout.addView(centrePanel)
+            screenLayout.addView(rightPanel)
+        }
+
+        root.addView(screenLayout)
+
+        if (isInnerScreen) {
             val mascot = TextView(this).apply {
                 text = androidMascot
 
@@ -424,27 +441,12 @@ class MainActivity : ComponentActivity() {
                 layoutParams = FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.WRAP_CONTENT,
                     FrameLayout.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP or Gravity.CENTER_HORIZONTAL
+                    Gravity.TOP or Gravity.END
                 )
             }
 
-            centrePanel.addView(mascot)
-
-            val rightPanel = FrameLayout(this).apply {
-                setBackgroundColor(Color.BLACK)
-
-                layoutParams = LinearLayout.LayoutParams(
-                    0,
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    0.30f
-                )
-            }
-
-            screenLayout.addView(centrePanel)
-            screenLayout.addView(rightPanel)
+            root.addView(mascot)
         }
-
-        root.addView(screenLayout)
 
         prompt.setOnClickListener {
             commandInput.requestFocus()
@@ -934,7 +936,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Request Android's native uninstall confirmation.
     private fun deleteApp(requested: String): String {
 
         if (requested.isBlank()) {
@@ -1028,7 +1029,6 @@ class MainActivity : ComponentActivity() {
             )
         }
 
-        // Explicit shortcut for delete.
         if (firstWord == "del") {
             return executeCommand(
                 "delete",
@@ -1349,14 +1349,14 @@ class MainActivity : ComponentActivity() {
 
         val totalStorage = storage.totalBytes / 1000000000.0
         val usedStorage = (
-            storage.totalBytes - storage.availableBytes
-        ) / 1000000000.0
+                storage.totalBytes - storage.availableBytes
+                ) / 1000000000.0
 
         return "AcheronOS\n" +
                 (if (minOf(
-                    resources.configuration.screenWidthDp,
-                    resources.configuration.screenHeightDp
-                ) < 600)
+                        resources.configuration.screenWidthDp,
+                        resources.configuration.screenHeightDp
+                    ) < 600)
                     "Unfold phone to access full AcheronOS suite\n"
                 else "") +
                 "Type help for all commands\n" +
